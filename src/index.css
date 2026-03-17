@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg:         #0e0e0e;
+  --color-panel:      #141414;
+  --color-card:       #1a1a1a;
+  --color-card-hover: #212121;
+  --color-line:       #2a2a2a;
+  --color-line-light: #363636;
+  --color-fg:         #f0f0f0;
+  --color-fg-2:       #aaaaaa;
+  --color-fg-3:       #666666;
+
+  /* Accent colors — used only in notifications */
+  --color-blue:       #6c7eff;
+  --color-blue-bright:#8b9aff;
+  --color-blue-dim:   rgba(108, 126, 255, 0.10);
+  --color-green:      #4ade80;
+  --color-yellow:     #facc15;
+  --color-red:        #fb7185;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background: var(--color-bg);
+    font-family: "Merriweather", Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  /* Notification window: transparent so only toast cards are visible */
+  html[data-window="notifications"],
+  html[data-window="notifications"] body,
+  html[data-window="notifications"] #root {
+    background: transparent !important;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  /* Allow text selection inside toast notifications */
+  html[data-window="notifications"] .select-text {
+    user-select: text !important;
+    -webkit-user-select: text !important;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-line-light); }
+
+  /* Titles and headings use the heavier weight */
+  h1, h2, h3, h4,
+  .font-semibold,
+  .font-bold {
+    font-weight: 700;
+  }
+
+  select option {
+    background: var(--color-card);
+    color: var(--color-fg);
+  }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); max-height: 200px; }
+  to   { opacity: 0; transform: translateX(16px); max-height: 0; margin-top: 0; }
+}
